@@ -6,11 +6,13 @@
 | 2026-12-22 | 12.8 | 3.10.2.6 | 环境层修复复用（头 flatten/mathlib/culibos/包装器） | — | 编译 134/189、运行 119/189 | 12.8 / 12.8-mars |
 | 2026-12-22 | 13.2 | 3.10.2.6 | CTX 4 参→3 参、CUFFT 枚举守卫、UMP cudaMemLocation→4 参、dynlink extern "C" | — | 编译 133/188、运行 120/188 | 13.2 / 13.2-mars |
 | 2026-12-22 | main | 3.10.2.6 | 同 13.2 修复集（幂等复用） | — | 编译 97/167、运行 88/167 | main / main-mars |
-| 2026-12-24 | v12.9 | 3.10.2.6 | 基线（未适配）编译 131/188、运行 112/188；适配增量提交 8 组源码修复（shfl_scan warp64 重写、inlinePTX laneid、vote×2、occupancy、stereoDisparity、CGM asm、MonteCarlo 头序）+ 环境层（culibos 桩入 harness） | — | 编译 136/188、运行 120/188（覆盖率 63.8%，四态见 reports/cli-coverage.md） | v12.9（源码版）/ v12.9-mars（适配版） |
-| 2026-12-25 | 全版本线 | 3.10.2.6 | 新规范落地：十节 README + mars/ 目录 + 四态报告 + 审计 ledger；双分支模型补全（v12.9 源码版 + v12.9-mars 适配版）；main 中英双版 README + 全版本矩阵（新版本在前） | — | 10 分支全树审计 AUDIT PASS | 10 分支（11.6/12.8/v12.9/13.2/main 各双分支） |
+| 2026-12-24 | v12.9 | 3.10.2.6 | 基线（未适配）编译 131/188、运行 112/188；适配增量提交 8 组源码修复（shfl_scan warp64 重写、inlinePTX laneid、vote×2、occupancy、stereoDisparity、CGM asm、MonteCarlo 头序）+ 环境层（culibos 桩入 harness） | — | 编译 136/188、运行 120/188（覆盖率 63.8%，四态见 reports/cli-coverage.md） | 12.9（源码版）/ 12.9-mars（适配版） |
+| 2026-12-25 | 全版本线 | 3.10.2.6 | 新规范落地：十节 README + mars/ 目录 + 四态报告 + 审计 ledger；双分支模型补全（12.9 源码版 + 12.9-mars 适配版）；main 中英双版 README + 全版本矩阵（新版本在前） | — | 10 分支全树审计 AUDIT PASS | 10 分支（11.6/12.8/12.9/13.2/main 各双分支） |
+
+| 2026-12-25 | —（命名调整） | — | 分支/tag 更名：v12.9→12.9、v12.9-mars→12.9-mars（与 11.6/12.8/13.2 存量命名风格对齐，用户决定）；全树引用同步更新 | — | 双端分支/tag/Release 对齐核验 | 12.9 / 12.9-mars |
 
 ## 转支持记录
 
 | 项名 | 初判日期/版本 | 转支持日期/版本 | 根因 | 适配方案 | 验证结果 | 提交 |
 |---|---|---|---|---|---|---|
-| stereoDisparity | 官方源码基线（vabsdiff4 asm 缺口，编译失败） | 2026-12-24 / v12.9-mars | vabsdiff4 SIMD asm 目标工具链不支持 + 长基准波动 | 逐字节绝对差 C++ 等价实现（适配增量提交） | 真机 run exit 0（复测稳定通过） | v12.9 分支增量提交 |
+| stereoDisparity | 官方源码基线（vabsdiff4 asm 缺口，编译失败） | 2026-12-24 / 12.9-mars | vabsdiff4 SIMD asm 目标工具链不支持 + 长基准波动 | 逐字节绝对差 C++ 等价实现（适配增量提交） | 真机 run exit 0（复测稳定通过） | 12.9 分支增量提交 |
