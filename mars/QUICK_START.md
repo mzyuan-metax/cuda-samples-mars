@@ -8,7 +8,7 @@
 ```bash
 source mars/scripts/env.sh.example        # HPCC_PATH / CUDA_PATH / PATH / LD_LIBRARY_PATH
 # 逐 sample 独立 configure+build（失败隔离；mock 工具包每 sample 独立 CUCC_BRIDGE_HOME）
-python3 mars/tests/harness.py build <tree-root> v12.9 --jobs 5
+python3 mars/tests/harness.py build <tree-root> 12.9 --jobs 5
 ```
 
 注意事项（详见 AGENTS.md §4/§5）：
@@ -20,8 +20,8 @@ python3 mars/tests/harness.py build <tree-root> v12.9 --jobs 5
 ## 验证
 
 ```bash
-python3 mars/tests/harness.py run <tree-root> v12.9 --jobs 2 --timeout 300
-python3 mars/tests/harness.py agg v12.9
+python3 mars/tests/harness.py run <tree-root> 12.9 --jobs 2 --timeout 300
+python3 mars/tests/harness.py agg 12.9
 ```
 
 运行并发 ≤2（对齐 2 卡）。`simpleIPC` 在 harness 跳过名单（运行致 GPU 掉线）。

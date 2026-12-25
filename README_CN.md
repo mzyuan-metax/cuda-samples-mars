@@ -14,15 +14,15 @@ IPC、图启动、性能基准）的可编译示例与参考实现，是 CUDA �
 > 上游源：[NVIDIA/cuda-samples](https://github.com/NVIDIA/cuda-samples)
 > （BSD 3-Clause，见 [LICENSE](LICENSE)）。
 
-**版本**（全版本矩阵，新版本在前）：
+**版本**（本分支对；支持率以适配分支 `-mars` 为准）：
 
-| Branch pair | Upstream | Compile (base→mars) / Run (base→mars) | Highlights |
-|---|---|---|---|
-| main / main-mars | master (latest) | 72→97 / 64→88 | upstream master line; bilingual README + full matrix |
-| 13.2 / 13.2-mars | v13.2 | 89→133 / 80→120 | CUDA-13 API surface; CTX/CUFFT/UMP/dynlink fixes |
-| v12.9 / v12.9-mars | v12.9 | 131→136 / 112→120 | zero-patch baseline; warp64 + env-layer fixes |
-| 12.8 / 12.8-mars | v12.8 | 106→134 / 94→119 | env-layer fixes reused; CUFFT family |
-| 11.6 / 11.6-mars | v11.6 | 142→148 / 121→130 | Makefile tree; 9 source fix groups |
+| 分支 | 上游 | case 数 | 编译 | 运行 | 要点 |
+|---|---|---|---|---|---|
+| `main-mars` | master（最新） | 167 | **97 · 58.1%** | **88 · 52.7%** | Mars 适配；上游 master 线 |
+| `main` | master（最新） | 167 | 72 · 43.1% | 64 · 38.3% | 上游源码原样（基线） |
+
+> 编译 / 运行 = 通过数（占全部可测 case 的百分比）；`main-mars` 已编译口径
+> 运行通过率 90.7%。基线 = 上游源码原样通过数。
 
 ## 2. 特性
 
