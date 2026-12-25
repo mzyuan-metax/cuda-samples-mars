@@ -1,0 +1,205 @@
+# CLI 覆盖四态清单（12.9）
+
+- case 总数：188
+- 覆盖率 =（支持+转支持）/（支持+转支持+不支持）= 112/184 = **59.6%**（初判不支持不计入分母）
+- 支持 111 ｜ 转支持 1 ｜ 不支持 72 ｜ 初判不支持 4
+
+## 支持（111）
+
+- BlackScholes：build+run 通过（run exit 0，0.5s）
+- BlackScholes_nvrtc：build+run 通过（run exit 0，1.0s）
+- FDTD3d：build+run 通过（run exit 0，2.9s）
+- HSOpticalFlow：build+run 通过（run exit 0，2.1s）
+- MC_EstimatePiInlineP：build+run 通过（run exit 0，0.1s）
+- MC_EstimatePiInlineQ：build+run 通过（run exit 0，0.1s）
+- MC_EstimatePiP：build+run 通过（run exit 0，0.1s）
+- MC_EstimatePiQ：build+run 通过（run exit 0，0.1s）
+- MC_SingleAsianOptionP：build+run 通过（run exit 0，0.1s）
+- MersenneTwisterGP11213：build+run 通过（run exit 0，0.1s）
+- NV12toBGRandResize：build+run 通过（run exit 0，15.8s）
+- SobolQRNG：build+run 通过（run exit 0，0.1s）
+- StreamPriorities：build+run 通过（run exit 0，0.5s）
+- UnifiedMemoryStreams：build+run 通过（run exit 0，2.1s）
+- alignedTypes：build+run 通过（run exit 0，0.5s）
+- asyncAPI：build+run 通过（run exit 0，0.1s）
+- batchCUBLAS：build+run 通过（run exit 0，1.8s）
+- bf16TensorCoreGemm：build+run 通过（run exit 0，3.2s）
+- binaryPartitionCG：build+run 通过（run exit 0，0.3s）
+- binomialOptions：build+run 通过（run exit 0，4.3s）
+- binomialOptions_nvrtc：build+run 通过（run exit 0，1.0s）
+- cdpBezierTessellation：build+run 通过（run exit 0，0.1s）
+- cdpSimplePrint：build+run 通过（run exit 0，0.1s）
+- cdpSimpleQuicksort：build+run 通过（run exit 0，0.1s）
+- clock：build+run 通过（run exit 0，0.1s）
+- clock_nvrtc：build+run 通过（run exit 0，0.4s）
+- conjugateGradient：build+run 通过（run exit 0，1.9s）
+- conjugateGradientCudaGraphs：build+run 通过（run exit 0，1.9s）
+- conjugateGradientMultiBlockCG：build+run 通过（run exit 0，13.8s）
+- conjugateGradientPrecond：build+run 通过（run exit 0，2.2s）
+- conjugateGradientUM：build+run 通过（run exit 0，16.8s）
+- convolutionFFT2D：build+run 通过（run exit 0，1.4s）
+- convolutionSeparable：build+run 通过（run exit 0，0.5s）
+- convolutionTexture：build+run 通过（run exit 0，0.4s）
+- cuSolverDn_LinearSolver：build+run 通过（run exit 0，2.1s）
+- cudaOpenMP：build+run 通过（run exit 0，0.1s）
+- cudaTensorCoreGemm：build+run 通过（run exit 0，0.8s）
+- dct8x8：build+run 通过（run exit 0，0.2s）
+- deviceQuery：build+run 通过（run exit 0，0.1s）
+- deviceQueryDrv：build+run 通过（run exit 0，0.1s）
+- dmmaTensorCoreGemm：build+run 通过（run exit 0，3.3s）
+- dwtHaar1D：build+run 通过（run exit 0，0.1s）
+- dxtc：build+run 通过（run exit 0，0.1s）
+- eigenvalues：build+run 通过（run exit 0，1.6s）
+- fastWalshTransform：build+run 通过（run exit 0，0.8s）
+- fp16ScalarProduct：build+run 通过（run exit 0，0.1s）
+- globalToShmemAsyncCopy：build+run 通过（run exit 0，1.0s）
+- graphMemoryFootprint：build+run 通过（run exit 0，0.1s）
+- graphMemoryNodes：build+run 通过（run exit 0，1.5s）
+- histogram：build+run 通过（run exit 0，1.0s）
+- immaTensorCoreGemm：build+run 通过（run exit 0，0.7s）
+- jacobiCudaGraphs：build+run 通过（run exit 0，0.6s）
+- lineOfSight：build+run 通过（run exit 0，0.1s）
+- matrixMul：build+run 通过（run exit 0，0.2s）
+- matrixMulCUBLAS：build+run 通过（run exit 0，1.9s）
+- matrixMulDrv：build+run 通过（run exit 0，0.1s）
+- matrixMul_nvrtc：build+run 通过（run exit 0，0.6s）
+- mergeSort：build+run 通过（run exit 0，0.2s）
+- newdelete：build+run 通过（run exit 0，0.4s）
+- nvJPEG：build+run 通过（run exit 0，0.1s）
+- nvJPEG_encoder：build+run 通过（run exit 0，0.2s）
+- p2pBandwidthLatencyTest：build+run 通过（run exit 0，0.1s）
+- quasirandomGenerator：build+run 通过（run exit 0，0.3s）
+- quasirandomGenerator_nvrtc：build+run 通过（run exit 0，0.7s）
+- radixSortThrust：build+run 通过（run exit 0，0.2s）
+- reductionMultiBlockCG：build+run 通过（run exit 0，0.8s）
+- scalarProd：build+run 通过（run exit 0，0.1s）
+- scan：build+run 通过（run exit 0，0.5s）
+- segmentationTreeThrust：build+run 通过（run exit 0，0.7s）
+- simpleAWBarrier：build+run 通过（run exit 0，0.3s）
+- simpleAssert：build+run 通过（run exit 0，1.1s）
+- simpleAssert_nvrtc：build+run 通过（run exit 0，1.8s）
+- simpleAtomicIntrinsics：build+run 通过（run exit 0，0.1s）
+- simpleAtomicIntrinsics_nvrtc：build+run 通过（run exit 0，0.5s）
+- simpleCUBLAS：build+run 通过（run exit 0，2.1s）
+- simpleCUBLASXT：build+run 通过（run exit 0，6.0s）
+- simpleCUBLAS_LU：build+run 通过（run exit 0，2.2s）
+- simpleCUFFT：build+run 通过（run exit 0，0.5s）
+- simpleCUFFT_2d_MGPU：build+run 通过（run exit 0，0.6s）
+- simpleCUFFT_MGPU：build+run 通过（run exit 0，0.5s）
+- simpleCallback：build+run 通过（run exit 0，0.1s）
+- simpleCooperativeGroups：build+run 通过（run exit 0，0.1s）
+- simpleCubemapTexture：build+run 通过（run exit 0，0.1s）
+- simpleCudaGraphs：build+run 通过（run exit 0，0.4s）
+- simpleDrvRuntime：build+run 通过（run exit 0，0.1s）
+- simpleLayeredTexture：build+run 通过（run exit 0，0.1s）
+- simpleMPI：build+run 通过（run exit 0，0.5s）
+- simpleMultiCopy：build+run 通过（run exit 0，0.2s）
+- simpleMultiGPU：build+run 通过（run exit 0，0.8s）
+- simpleP2P：build+run 通过（run exit 0，0.2s）
+- simplePitchLinearTexture：build+run 通过（run exit 0，0.1s）
+- simplePrintf：build+run 通过（run exit 0，0.1s）
+- simpleStreams：build+run 通过（run exit 0，0.5s）
+- simpleSurfaceWrite：build+run 通过（run exit 0，0.1s）
+- simpleTemplates：build+run 通过（run exit 0，0.1s）
+- simpleTexture：build+run 通过（run exit 0，0.1s）
+- simpleTextureDrv：build+run 通过（run exit 0，0.1s）
+- simpleZeroCopy：build+run 通过（run exit 0，0.1s）
+- streamOrderedAllocation：build+run 通过（run exit 0，0.2s）
+- streamOrderedAllocationIPC：build+run 通过（run exit 0，0.2s）
+- template：build+run 通过（run exit 0，0.1s）
+- tf32TensorCoreGemm：build+run 通过（run exit 0，2.3s）
+- threadFenceReduction：build+run 通过（run exit 0，0.1s）
+- threadMigration：build+run 通过（run exit 0，0.1s）
+- topologyQuery：build+run 通过（run exit 0，0.1s）
+- transpose：build+run 通过（run exit 0，0.1s）
+- vectorAdd：build+run 通过（run exit 0，0.1s）
+- vectorAddDrv：build+run 通过（run exit 0，0.1s）
+- vectorAddMMAP：build+run 通过（run exit 0，0.1s）
+- vectorAdd_nvrtc：build+run 通过（run exit 0，0.3s）
+- warpAggregatedAtomicsCG：build+run 通过（run exit 0，0.4s）
+
+## 转支持（1）
+
+- sortingNetworks：⬆️ 前序版本线初判不支持，本版本实测通过（根因见 PORT-HISTORY 转支持记录）
+
+## 不支持（72）
+
+- EGLStream_CUDA_CrossGPU：EGLStream 互操作：SDK 兼容层未提供 cuEGLStreamConsumerAcquireFrame（宏指向不存在的 wcuEGLStreamConsumerAcquireFrame），编译失败
+- EGLStream_CUDA_Interop：EGLStream 互操作：SDK 兼容层未提供 cuEGLStreamConsumerAcquireFrame（宏指向不存在的 wcuEGLStreamConsumerAcquireFrame），编译失败
+- FilterBorderControlNPP：依赖第三方 FreeImage 库
+- FunctionPointers：OpenGL 互操作缺口：SDK 兼容层未提供 CUDA-GL 互操作 API（cudaGraphicsGLRegisterBuffer/wcudaGraphicsGLRegisterBuffer 符号缺失），链接失败；X11/GL/GLU/FreeImage 运行库与头文件已就位
+- LargeKernelParameter：内核参数超过目标工具链上限（LargeKernelParameter 内核参数区过大），编译失败
+- Mandelbrot：OpenGL 互操作缺口：SDK 兼容层未提供 CUDA-GL 互操作 API（cudaGraphicsGLRegisterBuffer/wcudaGraphicsGLRegisterBuffer 符号缺失），链接失败；X11/GL/GLU/FreeImage 运行库与头文件已就位
+- SobelFilter：OpenGL 互操作缺口：SDK 兼容层未提供 CUDA-GL 互操作 API（cudaGraphicsGLRegisterBuffer/wcudaGraphicsGLRegisterBuffer 符号缺失），链接失败；X11/GL/GLU/FreeImage 运行库与头文件已就位
+- Tegra：Tegra 嵌入式平台专用样例，目标平台不适用
+- UnifiedMemoryPerf：长时性能基准，900s 超时不收敛（目标栈上该基准行为异常）
+- bicubicTexture：OpenGL 互操作缺口：SDK 兼容层未提供 CUDA-GL 互操作 API（cudaGraphicsGLRegisterBuffer/wcudaGraphicsGLRegisterBuffer 符号缺失），链接失败；X11/GL/GLU/FreeImage 运行库与头文件已就位
+- bilateralFilter：OpenGL 互操作缺口：SDK 兼容层未提供 CUDA-GL 互操作 API（cudaGraphicsGLRegisterBuffer/wcudaGraphicsGLRegisterBuffer 符号缺失），链接失败；X11/GL/GLU/FreeImage 运行库与头文件已就位
+- bindlessTexture：OpenGL 互操作缺口：SDK 兼容层未提供 CUDA-GL 互操作 API（cudaGraphicsGLRegisterBuffer/wcudaGraphicsGLRegisterBuffer 符号缺失），链接失败；X11/GL/GLU/FreeImage 运行库与头文件已就位
+- boxFilter：OpenGL 互操作缺口：SDK 兼容层未提供 CUDA-GL 互操作 API（cudaGraphicsGLRegisterBuffer/wcudaGraphicsGLRegisterBuffer 符号缺失），链接失败；X11/GL/GLU/FreeImage 运行库与头文件已就位
+- boxFilterNPP：依赖第三方 FreeImage 库（平台未提供）
+- cannyEdgeDetectorNPP：依赖第三方 FreeImage 库
+- cdpAdvancedQuicksort：动态并行（CDP）+ 内联汇编不被目标工具链支持；CDP 设备端启动在目标栈不可用（参见 cdpQuadtree）
+- cdpQuadtree：动态并行（CDP）：设备端内核启动失败，目标栈不支持 CDP
+- conjugateGradientMultiDeviceCG：-ewp 标志与 system-scope ld.acquire/st.release 内联汇编不被目标工具链支持（-mars 已改可移植 volatile 回退并通过编译）；双 GPU 协同网格同步在目标栈上主机侧挂起（300s/900s 均不收敛），运行不支持
+- cuSolverRf：cusolverSpCreate 返回 CUSOLVER_STATUS_NOT_SUPPORTED：兼容层稀疏求解器 API 未实现
+- cuSolverSp_LinearSolver：同上：cusolverSpCreate NOT_SUPPORTED（稀疏求解器缺口）
+- cuSolverSp_LowlevelCholesky：同上：cusolverSpCreate NOT_SUPPORTED（稀疏求解器缺口）
+- cuSolverSp_LowlevelQR：cusolverSpCreate 返回 CUSOLVER_STATUS_NOT_SUPPORTED：兼容层稀疏求解器 API 未实现（与 cuSolverSp_* 同族）
+- cuda-c-linking：依赖 libNVVM/设备链接工具链（目标栈未提供）
+- cuda-shared-memory：样例脚本依赖 libNVVM 工具链（目标栈未提供）
+- cudaCompressibleMemory：设备不支持通用内存压缩，样例自行 EXIT_WAIVED
+- cudaGraphsPerfScaling：内联汇编输出约束（invalid output constraint）不被 htcc 支持
+- cudaNvSci：依赖 NvSci 栈（libnvscibuf 缺失）
+- device-side-launch：libNVVM 系列样例，NVVM_LIB 缺口
+- fluidsGL：OpenGL 互操作缺口：SDK 兼容层未提供 CUDA-GL 互操作 API（cudaGraphicsGLRegisterBuffer/wcudaGraphicsGLRegisterBuffer 符号缺失），链接失败；X11/GL/GLU/FreeImage 运行库与头文件已就位
+- freeImageInteropNPP：依赖第三方 FreeImage 库
+- graphConditionalNodes：CUDA Graph 条件节点（if/while 节点）不被目标运行时支持
+- histEqualizationNPP：依赖第三方 FreeImage 库
+- imageDenoising：OpenGL 互操作缺口：SDK 兼容层未提供 CUDA-GL 互操作 API（cudaGraphicsGLRegisterBuffer/wcudaGraphicsGLRegisterBuffer 符号缺失），链接失败；X11/GL/GLU/FreeImage 运行库与头文件已就位
+- inlinePTX_nvrtc：NVRTC JIT 编译的模块经驱动 API 加载失败（htc-link 失败）：NVRTC+驱动模块加载路径缺口
+- interval：内核私有内存（本地栈）需求 19KB/线程 > 驱动 4KB/线程 上限；该栈寄存器溢出区受限，无法通过源码降低
+- jitLto：依赖 libnvJitLink.so（目标 SDK 未提供）
+- marchingCubes：OpenGL 互操作缺口：SDK 兼容层未提供 CUDA-GL 互操作 API（cudaGraphicsGLRegisterBuffer/wcudaGraphicsGLRegisterBuffer 符号缺失），链接失败；X11/GL/GLU/FreeImage 运行库与头文件已就位
+- matrixMulDynlinkJIT：驱动 API PTX JIT 模块加载失败（ModuleLoad 数据类型错误）：PTX JIT 路径缺口
+- memMapIPCDrv：同上：依赖 nvcc -ptx 生成的内核 PTX/cubin，目标工具链无 PTX 输出
+- nbody：OpenGL 互操作缺口：SDK 兼容层未提供 CUDA-GL 互操作 API（cudaGraphicsGLRegisterBuffer/wcudaGraphicsGLRegisterBuffer 符号缺失），链接失败；X11/GL/GLU/FreeImage 运行库与头文件已就位
+- oceanFFT：OpenGL 互操作缺口：SDK 兼容层未提供 CUDA-GL 互操作 API（cudaGraphicsGLRegisterBuffer/wcudaGraphicsGLRegisterBuffer 符号缺失），链接失败；X11/GL/GLU/FreeImage 运行库与头文件已就位
+- particles：OpenGL 互操作缺口：SDK 兼容层未提供 CUDA-GL 互操作 API（cudaGraphicsGLRegisterBuffer/wcudaGraphicsGLRegisterBuffer 符号缺失），链接失败；X11/GL/GLU/FreeImage 运行库与头文件已就位
+- postProcessGL：OpenGL 互操作缺口：SDK 兼容层未提供 CUDA-GL 互操作 API（cudaGraphicsGLRegisterBuffer/wcudaGraphicsGLRegisterBuffer 符号缺失），链接失败；X11/GL/GLU/FreeImage 运行库与头文件已就位
+- ptxgen：工具链无 -ptx 输出能力
+- ptxjit：工具链不支持 -ptx 输出（生成 ptx_kernel.ptx 失败），运行时 JIT 加载无 PTX 可用
+- randomFog：OpenGL 互操作缺口：SDK 兼容层未提供 CUDA-GL 互操作 API（cudaGraphicsGLRegisterBuffer/wcudaGraphicsGLRegisterBuffer 符号缺失），链接失败；X11/GL/GLU/FreeImage 运行库与头文件已就位
+- recursiveGaussian：OpenGL 互操作缺口：SDK 兼容层未提供 CUDA-GL 互操作 API（cudaGraphicsGLRegisterBuffer/wcudaGraphicsGLRegisterBuffer 符号缺失），链接失败；X11/GL/GLU/FreeImage 运行库与头文件已就位
+- reduction：cooperative_groups::block_tile_memory 模板在 SDK 兼容头中缺失（CG 新版 API 未随 SDK 发布），编译失败
+- shfl_scan：64-lane warp 下 __shfl_up_sync 32 位掩码与硬编码 32 假设导致结果错误；-mars 改用 cooperative_groups tiled_partition<32> 重写（与已通过内核同模式），双栈等价
+- simple：libNVVM 系列样例，NVVM_LIB 缺口
+- simpleAttributes：设备不支持持久 L2 缓存，样例自行 EXIT_WAIVED
+- simpleCUDA2GL：OpenGL 互操作样例：无 libGL 开发链接且无显示环境（headless）
+- simpleD3D11：Direct3D 11 样例仅 Windows
+- simpleD3D11Texture：Direct3D 11 样例仅 Windows
+- simpleD3D12：Direct3D 12 样例仅 Windows
+- simpleGL：OpenGL 互操作缺口：SDK 兼容层未提供 CUDA-GL 互操作 API（cudaGraphicsGLRegisterBuffer/wcudaGraphicsGLRegisterBuffer 符号缺失），链接失败；X11/GL/GLU/FreeImage 运行库与头文件已就位
+- simpleHyperQ：Hyper-Q 并发度自检（32 组内核并发时间度量）：目标栈硬件工作队列并发行为与 NVIDIA 不同，干净复测稳定未达标（早期一次复测通过属度量波动）
+- simpleIPC：运行会导致 GPU 掉线（平台 IPC 语义缺口）；harness 永久跳过名单
+- simpleOccupancy：验证代码 i*i 有符号溢出（UB）在 clang 系前端下行为不一致；-mars 改无符号回绕比较（与内核位模式一致）
+- simpleTexture3D：OpenGL 互操作缺口：SDK 兼容层未提供 CUDA-GL 互操作 API（cudaGraphicsGLRegisterBuffer/wcudaGraphicsGLRegisterBuffer 符号缺失），链接失败；X11/GL/GLU/FreeImage 运行库与头文件已就位
+- simpleVoteIntrinsics：warp_size 硬编码 32 与 64-lane warp 不符；-mars 改为查询设备属性。kernel3 的 __any_sync/__all_sync 在 64-lane warp 上仅观测低 32 lane（32 位掩码限制），-mars 以共享内存归约等价重写
+- simpleVulkan：无 Vulkan loader/ICD（libvulkan 缺失）
+- simpleVulkanMMAP：无 Vulkan loader/ICD
+- smokeParticles：OpenGL 互操作缺口：SDK 兼容层未提供 CUDA-GL 互操作 API（cudaGraphicsGLRegisterBuffer/wcudaGraphicsGLRegisterBuffer 符号缺失），链接失败；X11/GL/GLU/FreeImage 运行库与头文件已就位
+- streamOrderedAllocationP2P：无支持内存池 P2P 的多 GPU，样例自行 EXIT_WAIVED
+- syscalls：依赖 CUDA  syscall 运行时接口（目标栈缺口）
+- systemWideAtomics：900s 超时不收敛
+- uvmlite：libNVVM 系列样例，NVVM_LIB 缺口
+- volumeFiltering：OpenGL 互操作缺口：SDK 兼容层未提供 CUDA-GL 互操作 API（cudaGraphicsGLRegisterBuffer/wcudaGraphicsGLRegisterBuffer 符号缺失），链接失败；X11/GL/GLU/FreeImage 运行库与头文件已就位
+- volumeRender：OpenGL 互操作缺口：SDK 兼容层未提供 CUDA-GL 互操作 API（cudaGraphicsGLRegisterBuffer/wcudaGraphicsGLRegisterBuffer 符号缺失），链接失败；X11/GL/GLU/FreeImage 运行库与头文件已就位
+- vulkanImageCUDA：无 Vulkan loader/ICD
+- watershedSegmentationNPP：依赖第三方 FreeImage 库
+
+## 初判不支持（待深挖，4）
+
+- MonteCarloMultiGPU：FAILED: [code=1] CMakeFiles/MonteCarloMultiGPU.dir/MonteCarlo_gold.cpp.o ; /home/test/cs-mars/12.9/Samples/5_Domain_Spec
+- inlinePTX：FAILED: [code=1] CMakeFiles/inlinePTX.dir/cmake_device_link.o ; lld: error: ld-temp.o <inline asm>:1:2: invalid instruct
+- simpleCUFFT_callback：FAILED: [code=1] simpleCUFFT_callback ; collect2: error: ld returned 1 exit status
+- stereoDisparity：FAILED: [code=1] CMakeFiles/stereoDisparity.dir/cmake_device_link.o ; lld: error: ld-temp.o <inline asm>:1:2: invalid in
