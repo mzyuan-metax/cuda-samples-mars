@@ -1,0 +1,12 @@
+build
+build-*/
+test-results*/
+.vs
+.vscode
+.clangd
+test
+settings.json
+launch.json
+__pycache__/
+*.py[co]
+.pytest_cache/
