@@ -1,15 +1,16 @@
 # CLI 覆盖四态清单（13.2-mars）
 
 - case 总数：188
-- 覆盖率 =（支持+转支持）/（支持+转支持+不支持）= 120/187 = **63.8%**（初判不支持不计入分母）
-- 支持 116 ｜ 转支持 4 ｜ 不支持 67 ｜ 初判不支持 1
+- 覆盖率 =（支持+转支持）/（支持+转支持+不支持）= 121/187 = **64.4%**（初判不支持不计入分母）
+- 支持 117 ｜ 转支持 4 ｜ 不支持 66 ｜ 初判不支持 1
 
-## 支持（116）
+## 支持（117）
 
 - BlackScholes：build+run 通过（run exit 0，0.5s）
 - BlackScholes_nvrtc：build+run 通过（run exit 0，1.0s）
 - FDTD3d：build+run 通过（run exit 0，3.0s）
 - HSOpticalFlow：build+run 通过（run exit 0，2.2s）
+- LargeKernelParameter：build+run 通过（run exit 0，0.4s）
 - MC_EstimatePiInlineP：build+run 通过（run exit 0，0.1s）
 - MC_EstimatePiInlineQ：build+run 通过（run exit 0，0.1s）
 - MC_EstimatePiP：build+run 通过（run exit 0，0.1s）
@@ -130,13 +131,12 @@
 - simpleVoteIntrinsics：⬆️ 前序版本线初判不支持，本版本实测通过（根因见 PORT-HISTORY 转支持记录）
 - sortingNetworks：⬆️ 前序版本线初判不支持，本版本实测通过（根因见 PORT-HISTORY 转支持记录）
 
-## 不支持（67）
+## 不支持（66）
 
 - EGLStream_CUDA_CrossGPU：EGLStream 互操作：SDK 兼容层未提供 cuEGLStreamConsumerAcquireFrame（宏指向不存在的 wcuEGLStreamConsumerAcquireFrame），编译失败
 - EGLStream_CUDA_Interop：EGLStream 互操作：SDK 兼容层未提供 cuEGLStreamConsumerAcquireFrame（宏指向不存在的 wcuEGLStreamConsumerAcquireFrame），编译失败
 - FilterBorderControlNPP：依赖第三方 FreeImage 库
 - FunctionPointers：OpenGL 互操作缺口：SDK 兼容层未提供 CUDA-GL 互操作 API（cudaGraphicsGLRegisterBuffer/wcudaGraphicsGLRegisterBuffer 符号缺失），链接失败；X11/GL/GLU/FreeImage 运行库与头文件已就位
-- LargeKernelParameter：内核参数超过目标工具链上限（LargeKernelParameter 内核参数区过大），编译失败
 - Mandelbrot：OpenGL 互操作缺口：SDK 兼容层未提供 CUDA-GL 互操作 API（cudaGraphicsGLRegisterBuffer/wcudaGraphicsGLRegisterBuffer 符号缺失），链接失败；X11/GL/GLU/FreeImage 运行库与头文件已就位
 - SobelFilter：OpenGL 互操作缺口：SDK 兼容层未提供 CUDA-GL 互操作 API（cudaGraphicsGLRegisterBuffer/wcudaGraphicsGLRegisterBuffer 符号缺失），链接失败；X11/GL/GLU/FreeImage 运行库与头文件已就位
 - Tegra：Tegra 嵌入式平台专用样例，目标平台不适用
