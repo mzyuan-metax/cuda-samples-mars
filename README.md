@@ -16,12 +16,15 @@ coverage testing; each branch README records coverage and the unsupported list.
 > Upstream source: [NVIDIA/cuda-samples](https://github.com/NVIDIA/cuda-samples)
 > (BSD 3-Clause, see [LICENSE](LICENSE)).
 
-**Versions** (this branch):
+**Versions** (this branch pair; support rates based on the adapted `-mars` branch):
 
-| Branch | Upstream version | Highlights |
-|---|---|---|
-| `11.6` | 11.6 | upstream sources, unmodified (baseline) |
-| `11.6-mars` | 11.6 | Mars-adapted counterpart |
+| Branch | Upstream | Cases | Compile | Run | Highlights |
+|---|---|---|---|---|---|
+| `11.6-mars` | 11.6 | 205 | **148 · 72.2%** | **130 · 63.4%** | Mars-adapted; 9 source fix groups |
+| `11.6` | 11.6 | 205 | 142 · 69.3% | 121 · 59.0% | upstream sources, unmodified (baseline) |
+
+> Compile / Run = pass counts (percent of all testable cases); run-of-built
+> for `11.6-mars` is 87.8%. Baseline = upstream source-as-is counts.
 
 
 ## 2. Features
