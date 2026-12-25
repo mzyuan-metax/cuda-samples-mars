@@ -54,8 +54,8 @@ coverage testing; each branch README records coverage and the unsupported list.
 
 - Per-case build + run of every sample in the upstream tree (167 testable
   samples on this branch); failures isolated per case
-- Compile: 97/167 samples build (58.1%)
-- Run: 88/167 samples run clean on device (52.7% of total, 90.7%
+- Compile: 100/167 samples build (59.9%)
+- Run: 91/167 samples run clean on device (54.5% of total, 91.0%
   of built); four-state itemized list: `mars/reports/cli-coverage.md`
 - Branch content: Mars-adapted sources (minimal-invasion fix set)
 

@@ -1,14 +1,15 @@
 # CLI 覆盖四态清单（main-mars）
 
 - case 总数：167
-- 覆盖率 =（支持+转支持）/（支持+转支持+不支持）= 88/144 = **52.7%**（初判不支持不计入分母）
-- 支持 85 ｜ 转支持 3 ｜ 不支持 56 ｜ 初判不支持 23
+- 覆盖率 =（支持+转支持）/（支持+转支持+不支持）= 91/146 = **54.5%**（初判不支持不计入分母）
+- 支持 88 ｜ 转支持 3 ｜ 不支持 55 ｜ 初判不支持 21
 
-## 支持（85）
+## 支持（88）
 
 - BlackScholes：build+run 通过（run exit 0，0.7s）
 - FDTD3d：build+run 通过（run exit 0，4.8s）
 - HSOpticalFlow：build+run 通过（run exit 0，3.9s）
+- LargeKernelParameter：build+run 通过（run exit 0，0.4s）
 - MC_EstimatePiInlineP：build+run 通过（run exit 0，0.1s）
 - MC_EstimatePiInlineQ：build+run 通过（run exit 0，0.1s）
 - MC_EstimatePiP：build+run 通过（run exit 0，0.1s）
@@ -63,6 +64,7 @@
 - shfl_scan：build+run 通过（run exit 0，0.1s）
 - simpleAWBarrier：build+run 通过（run exit 0，0.2s）
 - simpleAssert：build+run 通过（run exit 0，1.1s）
+- simpleAtomicIntrinsics：build+run 通过（run exit 0，36.1s）
 - simpleCallback：build+run 通过（run exit 0，0.1s）
 - simpleCooperativeGroups：build+run 通过（run exit 0，0.1s）
 - simpleCubemapTexture：build+run 通过（run exit 0，0.1s）
@@ -87,6 +89,7 @@
 - threadMigration：build+run 通过（run exit 0，0.1s）
 - topologyQuery：build+run 通过（run exit 0，0.1s）
 - transpose：build+run 通过（run exit 0，0.1s）
+- vectorAdd：build+run 通过（run exit 0，0.1s）
 - vectorAddDrv：build+run 通过（run exit 0，0.1s）
 - vectorAddMMAP：build+run 通过（run exit 0，0.1s）
 - vectorAdd_nvrtc：build+run 通过（run exit 0，0.4s）
@@ -98,12 +101,11 @@
 - simpleVoteIntrinsics：⬆️ 前序版本线初判不支持，本版本实测通过（根因见 PORT-HISTORY 转支持记录）
 - sortingNetworks：⬆️ 前序版本线初判不支持，本版本实测通过（根因见 PORT-HISTORY 转支持记录）
 
-## 不支持（56）
+## 不支持（55）
 
 - EGLStream_CUDA_CrossGPU：EGLStream 互操作：SDK 兼容层未提供 cuEGLStreamConsumerAcquireFrame（宏指向不存在的 wcuEGLStreamConsumerAcquireFrame），编译失败
 - EGLStream_CUDA_Interop：EGLStream 互操作：SDK 兼容层未提供 cuEGLStreamConsumerAcquireFrame（宏指向不存在的 wcuEGLStreamConsumerAcquireFrame），编译失败
 - FunctionPointers：OpenGL 互操作缺口：SDK 兼容层未提供 CUDA-GL 互操作 API（cudaGraphicsGLRegisterBuffer/wcudaGraphicsGLRegisterBuffer 符号缺失），链接失败；X11/GL/GLU/FreeImage 运行库与头文件已就位
-- LargeKernelParameter：内核参数超过目标工具链上限（LargeKernelParameter 内核参数区过大），编译失败
 - Mandelbrot：OpenGL 互操作缺口：SDK 兼容层未提供 CUDA-GL 互操作 API（cudaGraphicsGLRegisterBuffer/wcudaGraphicsGLRegisterBuffer 符号缺失），链接失败；X11/GL/GLU/FreeImage 运行库与头文件已就位
 - SobelFilter：OpenGL 互操作缺口：SDK 兼容层未提供 CUDA-GL 互操作 API（cudaGraphicsGLRegisterBuffer/wcudaGraphicsGLRegisterBuffer 符号缺失），链接失败；X11/GL/GLU/FreeImage 运行库与头文件已就位
 - Tegra：Tegra 嵌入式平台专用样例，目标平台不适用
@@ -157,7 +159,7 @@
 - volumeRender：OpenGL 互操作缺口：SDK 兼容层未提供 CUDA-GL 互操作 API（cudaGraphicsGLRegisterBuffer/wcudaGraphicsGLRegisterBuffer 符号缺失），链接失败；X11/GL/GLU/FreeImage 运行库与头文件已就位
 - vulkanImageCUDA：无 Vulkan loader/ICD
 
-## 初判不支持（待深挖，23）
+## 初判不支持（待深挖，21）
 
 - cftUnicastPut：CONFIGURE: CMake Error:
 - cubDeviceFind：CONFIGURE: CMake Error at cccl-subbuild/cccl-populate-prefix/tmp/cccl-populate-gitclone.cmake:55 (message):; FAILED: [co
@@ -171,7 +173,6 @@
 - localityDomainsDrv：FAILED: [code=1] CMakeFiles/localityDomainsDrv.dir/localityDomainsDrv.cpp.o ; /home/test/cs-mars/main-mars/cpp/3_CUDA_Fe
 - segmentationTreeThrust：FAILED: [code=1] CMakeFiles/segmentationTreeThrust.dir/segmentationTree.cu.o ; /opt/hpcc/include/hccub/block/specializat
 - sharedCtx：CONFIGURE: CMake Error:
-- simpleAtomicIntrinsics：FAILED: [code=1] CMakeFiles/simpleAtomicIntrinsics.dir/simpleAtomicIntrinsics.cu.o ; /home/test/cs-mars/main-mars/cpp/0_
 - simpleCudaGraphs：FAILED: [code=1] CMakeFiles/simpleCudaGraphs_explicit.dir/simpleCudaGraphs_explicit.cu.o ; /home/test/cs-mars/main-mars/
 - tileBmm：no binary produced
 - tileLayerNorm：no binary produced
@@ -181,4 +182,3 @@
 - tileSpMV：no binary produced
 - tileTranspose：no binary produced
 - tileVectorAdd：no binary produced
-- vectorAdd：FAILED: [code=1] CMakeFiles/vectorAdd.dir/vectorAdd.cu.o ; /home/test/cs-mars/main-mars/cpp/0_Introduction/vectorAdd/vec

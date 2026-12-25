@@ -14,6 +14,7 @@
 - 适配原则见 `mars-hpcc-cuda-samples` 技能（warp64、头守卫顺序、asm 等价、链接闭包）。
 - 本分支源码补丁：见 mars/docs/PORT-DIFF.md 与提交增量。
 - 测试工具：`mars/tests/harness.py`（enumerate/build/run/agg）+ `gen_reports.py`（四态清单）。
+- **平台补丁依赖**（归属 `mars-hpcc-sdk-patches` 维护，安装路径 `/opt/hpcc-patches`，非本项目自有适配）：harness 经 `-isystem` / `-D` 接线两项平台补丁能力——① `<cuda/cmath>` libcu++ 兼容头（补丁族 `mars-compat-headers`，GAPS #14，转发 SDK `<cuda/std/cmath>` + 供 `cuda::ceil_div`）；② `__grid_constant__` 空宏（recipe `htcc-grid-constant-keyword`，GAPS #15）。二者经真机闭环验证（vectorAdd / simpleAtomicIntrinsics / LargeKernelParameter build+run 双 pass）。
 
 ## 3. 目录结构
 
@@ -36,7 +37,7 @@ HTCC_TOOLCHAIN_PROGRAM_TIMEOUT）。逐 sample 独立 configure+build（失败�
 
 ### 测试覆盖明细
 
-- 编译 97/167（58.1%）；运行 88/167（已编译口径 90.7%）。
+- 编译 100/167（59.9%）；运行 91/167（已编译口径 91.0%）。
 - 四态清单：`mars/reports/cli-coverage.md`；复现 runner：`mars/tests/`。
 
 ### 审计记录
