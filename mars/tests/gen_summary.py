@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 WORK = Path(__file__).resolve().parent.parent
-ORDER = ["v12.9", "main", "main-mars", "13.2", "13.2-mars",
+ORDER = ["12.9", "main", "main-mars", "13.2", "13.2-mars",
          "12.8", "12.8-mars", "11.6", "11.6-mars"]
 
 
