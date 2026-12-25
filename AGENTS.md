@@ -14,6 +14,7 @@
 - 适配原则见 `mars-hpcc-cuda-samples` 技能（warp64、头守卫顺序、asm 等价、链接闭包）。
 - 本分支源码补丁：见 mars/docs/PORT-DIFF.md 与提交增量。
 - 测试工具：`mars/tests/harness.py`（enumerate/build/run/agg）+ `gen_reports.py`（四态清单）。
+- **平台补丁依赖**（归属 `mars-hpcc-sdk-patches` 维护，安装路径 `/opt/hpcc-patches`，非本项目自有适配）：harness 经 `-D` 接线 `__grid_constant__` 空宏（recipe `htcc-grid-constant-keyword`，GAPS #15）→ 修复 **LargeKernelParameter**（真机 build+run 双 pass，覆盖率 136→137 编译 / 120→121 运行）。本线无样例使用 `<cuda/cmath>`（GAPS #14 兼容头不适用，共享 harness 含之但惰性）。
 
 ## 3. 目录结构
 
@@ -36,7 +37,7 @@ HTCC_TOOLCHAIN_PROGRAM_TIMEOUT）。逐 sample 独立 configure+build（失败�
 
 ### 测试覆盖明细
 
-- 编译 136/188（72.3%）；运行 120/188（已编译口径 88.2%）。
+- 编译 137/188（72.9%）；运行 121/188（已编译口径 88.3%）。
 - 四态清单：`mars/reports/cli-coverage.md`；复现 runner：`mars/tests/`。
 
 ### 审计记录
@@ -44,6 +45,7 @@ HTCC_TOOLCHAIN_PROGRAM_TIMEOUT）。逐 sample 独立 configure+build（失败�
 | 日期 | 场景 | 对象 | 结论 | 命中/误报定性 | 处理 |
 |---|---|---|---|---|---|
 | 2026-12-25 | 推送前全树审计 | 12.9-mars | AUDIT PASS | 零真命中（禁串/CI/运维/GPU 型号/SDK 版本全过） | ledger：本表 + mars-hpcc-agents CHANGELOG |
+| 2026-12-25 | 推送前全树审计（grid_constant 回灌） | 12.9-mars | AUDIT PASS | 零真命中 | harness 接入 sdk-patches recipe + 覆盖率 136→137/120→121 |
 
 ## 7. 已知限制/边界
 

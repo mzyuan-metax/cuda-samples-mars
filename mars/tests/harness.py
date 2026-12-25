@@ -170,6 +170,24 @@ def build_one_cmake(case, tag, env, only=None):
     buildroot = BASE / "build-cmake" / tag
     bdir = buildroot / name
     mock_home = buildroot / "mock" / name
+    # libcu++ <cuda/cmath> compat dir (GAPS #14): the cucc wrapper resolves
+    # <cuda/...> includes from CUDA_PATH, NOT the mock include root, so a
+    # compat header staged only into the mock is invisible. Stage a per-sample
+    # compat header dir and inject it via -isystem (mirrors the sdk-patches
+    # /opt/hpcc-patches include model). The header forwards to the SDK's
+    # htcc-compatible <cuda/std/cmath> and supplies cuda::ceil_div.
+    compat_dir = buildroot / "compat" / name
+    _cmath_compat = ("#ifndef MARS_CUDA_CMATH_COMPAT_H\n"
+                     "#define MARS_CUDA_CMATH_COMPAT_H\n"
+                     "#include <cuda/std/cmath>\n"
+                     "namespace cuda {\n"
+                     "template <class T>\n"
+                     "constexpr T ceil_div(T a, T b) { return (a + b - 1) / b; }\n"
+                     "}\n"
+                     "#endif\n")
+    _ccdir = compat_dir / "cuda"
+    _ccdir.mkdir(parents=True, exist_ok=True)
+    (_ccdir / "cmath").write_text(_cmath_compat)
     logdir = LOGS / tag
     logdir.mkdir(parents=True, exist_ok=True)
     env2 = env.copy()
@@ -187,7 +205,13 @@ def build_one_cmake(case, tag, env, only=None):
                # cap htcc codegen threads: nvcc/htcc default is unlimited
                # (--threads 0) which oversubscribes the build host at high
                # sample parallelism and starves sshd.
-               "-DCMAKE_CUDA_FLAGS=--threads=4"] + OPENMP_CACHE_VARS
+               # __grid_constant__ (CUDA 11.7+ kernel-param qualifier) is not
+               # recognized by htcc, which natively supports large (>4KB, up to
+               # 32KB) kernel params; swallow the keyword via an empty define
+               # (sdk-patches recipe htcc-grid-constant-keyword, GAPS #15).
+               # -isystem compat_dir supplies the <cuda/cmath> libcu++ umbrella
+               # (GAPS #14) since cucc resolves <cuda/...> from CUDA_PATH.
+               f"-DCMAKE_CUDA_FLAGS=--threads=4 -D__grid_constant__= -isystem {compat_dir}"] + OPENMP_CACHE_VARS
         p = subprocess.run(cfg, env=env2, capture_output=True, timeout=900)
         (logdir / f"{name}.configure.log").write_text(
             _dec(p.stdout) + "\n--- stderr ---\n" + _dec(p.stderr))
