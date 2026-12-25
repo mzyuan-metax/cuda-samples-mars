@@ -18,15 +18,15 @@ coverage testing; each branch README records coverage and the unsupported list.
 > Upstream source: [NVIDIA/cuda-samples](https://github.com/NVIDIA/cuda-samples)
 > (BSD 3-Clause, see [LICENSE](LICENSE)).
 
-**Versions** (full matrix, newest first):
+**Versions** (this branch pair; support rates based on the adapted `-mars` branch):
 
-| Branch pair | Upstream | Compile (base→mars) / Run (base→mars) | Highlights |
-|---|---|---|---|
-| main / main-mars | master (latest) | 72→97 / 64→88 | upstream master line; bilingual README + full matrix |
-| 13.2 / 13.2-mars | v13.2 | 89→133 / 80→120 | CUDA-13 API surface; CTX/CUFFT/UMP/dynlink fixes |
-| v12.9 / v12.9-mars | v12.9 | 131→136 / 112→120 | zero-patch baseline; warp64 + env-layer fixes |
-| 12.8 / 12.8-mars | v12.8 | 106→134 / 94→119 | env-layer fixes reused; CUFFT family |
-| 11.6 / 11.6-mars | v11.6 | 142→148 / 121→130 | Makefile tree; 9 source fix groups |
+| Branch | Upstream | Cases | Compile | Run | Highlights |
+|---|---|---|---|---|---|
+| `main-mars` | master (latest) | 167 | **97 · 58.1%** | **88 · 52.7%** | Mars-adapted; upstream master line |
+| `main` | master (latest) | 167 | 72 · 43.1% | 64 · 38.3% | upstream sources, unmodified (baseline) |
+
+> Compile / Run = pass counts (percent of all testable cases); run-of-built
+> for `main-mars` is 90.7%. Baseline = upstream source-as-is counts.
 
 ## 2. Features
 
