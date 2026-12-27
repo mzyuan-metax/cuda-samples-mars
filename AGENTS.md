@@ -38,6 +38,11 @@ HTCC_TOOLCHAIN_PROGRAM_TIMEOUT）。逐 sample 独立 configure+build（失败�
 
 - 编译 72/167（43.1%）；运行 64/167（已编译口径 88.9%）。
 - 四态清单：`mars/reports/cli-coverage.md`；复现 runner：`mars/tests/`。
+- **口径注记（2026-12-27）**：上述数字与 `mars/reports/cli-coverage.md`（64/123）
+  均为**早期 harness 世代口径**，已过时；最新口径见 `main-mars` 分支现行报告
+  （2026-12-27 实读 origin/main-mars：四态覆盖率 91/146 = 54.5%，编译 100/167，
+  运行 91/167、已编译口径 91.0%）。「择机再生」待办登记于
+  `mars/docs/KNOWN-ISSUES.md`。
 
 ### 审计记录
 

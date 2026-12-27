@@ -16,3 +16,21 @@
 | 项名 | 初判日期/版本 | 转支持日期/版本 | 根因 | 适配方案 | 验证结果 | 提交 |
 |---|---|---|---|---|---|---|
 | stereoDisparity | 官方源码基线（vabsdiff4 asm 缺口，编译失败） | 2026-12-24 / 12.9-mars | vabsdiff4 SIMD asm 目标工具链不支持 + 长基准波动 | 逐字节绝对差 C++ 等价实现（适配增量提交） | 真机 run exit 0（复测稳定通过） | 12.9 分支增量提交 |
+
+## mars/samples/ result.txt 缺位记录（2026-12-27）
+
+- **事实**：各 demo 案例的运行结果文件 `result.txt` 全仓缺位——各分支
+  `mars/samples/{vectorAdd,deviceQuery,matrixMul}/` 均仅含 `README.md` + `run.sh`，
+  无已入库的 `result.txt`。抽查核实（2026-12-27，`git ls-tree` 全树扫描）：
+  origin/main、origin/main-mars、origin/11.6、origin/11.6-mars、origin/12.1、
+  origin/12.1-mars、origin/12.8、origin/12.9、origin/13.2、origin/13.2-mars
+  同样全部缺位（12.1/12.8 线的 `bin/.../result.dat` 为上游二进制产物，与本项无关）。
+- **规范依据**：`mars-hpcc-github` §6A.10——demo 案例一案例一文件夹，含可运行入口、
+  输入数据与**运行结果**（结果文件记录一次真机运行的真实输出）；仓内声明：
+  `mars/samples/README.md`（「每个案例文件夹含可运行入口（run.sh）、案例 README 与
+  一次真机运行的真实结果（result.txt）」）、各案例 README（「预期输出见 result.txt
+  （真机实测记录）」）、各案例 `run.sh`（`tee "$HERE/result.txt"` 落盘）。
+- **状态**：待补——择机真机运行各案例 `run.sh` 生成并入库 `result.txt`；本次不
+  真机重跑、不造文件（Boss 裁决 2026-12-27：记录在案，择机再生）。
+- **影响面**：全仓各版本线（main/main-mars 与 11.6/12.8/12.9/13.2/12.1 双分支）；
+  各案例 README 对「预期输出见 result.txt」的指向暂全线无实物兑现。
