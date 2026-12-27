@@ -26,10 +26,11 @@ coverage testing; each branch README records coverage and the unsupported list.
 | 13.2 | `13.2` / `13.2-mars` | 188 | 134 · 71.3% | 121 · 64.4% | CUDA-13 API surface; CTX/CUFFT/UMP/dynlink fixes |
 | 12.9 | `12.9` / `12.9-mars` | 188 | 137 · 72.9% | 121 · 64.4% | zero-patch baseline; warp64 + env-layer fixes |
 | 12.8 | `12.8` / `12.8-mars` | 189 | 135 · 71.4% | 120 · 63.5% | env-layer fixes reused; CUFFT family |
+| 12.1 | `12.1` / `12.1-mars` | 207 | 145 · 70.0% | 122 · 58.9% | Makefile tree; warp64 reuse + link-closure fixes |
 | 11.6 | `11.6` / `11.6-mars` | 205 | 148 · 72.2% | 130 · 63.4% | Makefile tree; 9 source fix groups |
 
 > Compile / Run = pass counts (percent of all testable cases) on the adapted
-> `-mars` branch; run-of-built is 87.8%–90.7% per line.
+> `-mars` branch; run-of-built is 84.1%–91.0% per line.
 
 ## 2. Features
 
