@@ -4,16 +4,16 @@
 
 ## 1. Overview
 
-The NVIDIA [cuda-samples](https://github.com/NVIDIA/cuda-samples) repository is the
-official example set for CUDA programming: compilable samples and reference
-implementations covering everything from the basics (vectorAdd, deviceQuery) to
-advanced topics (cuBLAS/cuFFT/NPP library usage, cooperative groups, textures and
-surfaces, IPC, graph launch, performance benchmarks). It is the de facto standard
-test set for the CUDA feature surface.
-
-This repository adapts it to the **Mars HTHPCC** software stack (htcc compiler +
-cu-bridge CUDA compatibility layer + Mars GPU) and runs per-case compile and run
-coverage testing; each branch README records coverage and the unsupported list.
+1. Upstream: the NVIDIA [cuda-samples](https://github.com/NVIDIA/cuda-samples)
+   repository is the official example set for CUDA programming — compilable
+   samples and reference implementations covering everything from the basics
+   (vectorAdd, deviceQuery) to advanced topics (cuBLAS/cuFFT/NPP library usage,
+   cooperative groups, textures and surfaces, IPC, graph launch, performance
+   benchmarks); the de facto standard test set for the CUDA feature surface.
+2. This repository: adapts it to the **Mars HTHPCC** software stack (htcc
+   compiler + cu-bridge CUDA compatibility layer + Mars GPU) and runs per-case
+   compile and run coverage testing; each branch README records coverage and the
+   unsupported list.
 
 > Upstream source: [NVIDIA/cuda-samples](https://github.com/NVIDIA/cuda-samples)
 > (BSD 3-Clause, see [LICENSE](LICENSE)).
@@ -56,12 +56,18 @@ coverage testing; each branch README records coverage and the unsupported list.
 
 ## 3. Functionality
 
-- Per-case build + run of every sample in the upstream tree (167 testable
-  samples on this branch); failures isolated per case
-- Compile: 72/167 samples build (43.1%)
-- Run: 64/167 samples run clean on device (38.3% of total, 88.9%
-  of built); four-state itemized list: `mars/reports/cli-coverage.md`
-- Branch content: upstream sources, unmodified
+1. Per-case build + run of every sample in the upstream tree (167 testable
+   samples on this line); failures isolated per case
+2. Compile: 100/167 samples build (59.9%) on the adapted `main-mars` line
+3. Run: 91/167 samples run clean on device (54.5% of total, 91.0% of built);
+   four-state breakdown: 88 supported / 3 converted-to-supported / 55
+   unsupported (21 initially-unsupported not counted in the denominator),
+   coverage 91/146 = 54.5%
+4. Itemized list and per-case reasons: `mars/reports/cli-coverage.md` (latest
+   caliber lives on the `main-mars` branch; the copy on this branch carries a
+   caliber note)
+5. Branch content: this branch (`main`) carries the upstream sources unmodified;
+   adaptation fixes live on `main-mars`
 
 ## 4. Prompts
 
