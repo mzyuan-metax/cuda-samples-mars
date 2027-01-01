@@ -4,12 +4,12 @@
 
 ## 1. 概述
 
-NVIDIA [cuda-samples](https://github.com/NVIDIA/cuda-samples) 是 CUDA 编程的官方示例集：
-覆盖从基础（vectorAdd、deviceQuery）到高级主题（cuBLAS/cuFFT/NPP 库用法、协作组、纹理/表面、
-IPC、图启动、性能基准）的可编译示例与参考实现，是 CUDA 功能面的事实标准测试集。
-
-本仓库将其适配到 **Mars HTHPCC** 软件栈（htcc 编译器 + cu-bridge CUDA 兼容层 + Mars GPU），
-逐 case 执行编译与运行覆盖测试；各分支 README 记录覆盖率与不支持清单。
+1. 上游：NVIDIA [cuda-samples](https://github.com/NVIDIA/cuda-samples) 是 CUDA 编程的官方
+   示例集——覆盖从基础（vectorAdd、deviceQuery）到高级主题（cuBLAS/cuFFT/NPP 库用法、
+   协作组、纹理/表面、IPC、图启动、性能基准）的可编译示例与参考实现，是 CUDA 功能面的
+   事实标准测试集。
+2. 本仓库：将其适配到 **Mars HTHPCC** 软件栈（htcc 编译器 + cu-bridge CUDA 兼容层 +
+   Mars GPU），逐 case 执行编译与运行覆盖测试；各分支 README 记录覆盖率与不支持清单。
 
 > 上游源：[NVIDIA/cuda-samples](https://github.com/NVIDIA/cuda-samples)
 > （BSD 3-Clause，见 [LICENSE](LICENSE)）。
@@ -46,11 +46,13 @@ IPC、图启动、性能基准）的可编译示例与参考实现，是 CUDA �
 
 ## 3. 功能
 
-- 逐 case 编译 + 运行（本分支 167 个可测示例），失败逐 case 隔离
-- 编译：72/167 通过（43.1%）
-- 运行：64/167 真机干净通过（总口径 38.3%，已编译口径 88.9%）；
-  四态逐项清单：`mars/reports/cli-coverage.md`
-- 分支内容：upstream sources, unmodified
+1. 逐 case 编译 + 运行（本版本线 167 个可测示例），失败逐 case 隔离
+2. 编译：适配分支 `main-mars` 上 100/167 通过（59.9%）
+3. 运行：91/167 真机干净通过（总口径 54.5%，已编译口径 91.0%）；四态分解：
+   支持 88｜转支持 3｜不支持 55（初判不支持 21 不计入分母），覆盖率 91/146 = 54.5%
+4. 逐项清单与原因：`mars/reports/cli-coverage.md`（最新口径在 `main-mars` 分支；
+   本分支副本带口径注记）
+5. 分支内容：本分支（`main`）为上游源码原样；适配修复在 `main-mars`
 
 ## 4. 提示词
 
